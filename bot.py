@@ -9,7 +9,7 @@ from aiohttp import web
 TOKEN = os.getenv("TOKEN")
 PORT = int(os.getenv("PORT", 10000))
 
-CHANNEL_ID = 1506203553872609291
+CHANNEL_ID = 1511658040565432370
 ROLE_ID = 1506204278392492142
 
 intents = discord.Intents.default()
