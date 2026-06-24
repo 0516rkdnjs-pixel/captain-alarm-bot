@@ -9,7 +9,7 @@ from aiohttp import web
 TOKEN = os.getenv("TOKEN")
 PORT = int(os.getenv("PORT", 10000))
 
-CHANNEL_ID = 1506202875930345485
+CHANNEL_ID = 1506203553872609291
 ROLE_ID = 1506204278392492142
 
 intents = discord.Intents.default()
@@ -70,6 +70,7 @@ async def arena_alarm():
     hour = now.hour
     minute = now.minute
 
+    # 월=0, 수=2, 금=4, 일=6 / 00:00, 12:00, 19:00
     if weekday in [0, 2, 4, 6] and (hour, minute) in [(0, 0), (12, 0), (19, 0)]:
         key = (now.date(), hour, minute)
 
