@@ -24,6 +24,12 @@ async def on_ready():
     print(f"{client.user} 로그인 완료!")
     print("혼돈의 투기장 알림 봇 시작!")
 
+    channel = client.get_channel(CHANNEL_ID)
+    if channel:
+        await channel.send("✅ 혼돈의 투기장 알림 봇이 정상적으로 실행되었습니다!")
+    else:
+        print("채널을 찾지 못했습니다. 비공개 채널 권한을 확인하세요.")
+
     if not arena_alarm.is_running():
         arena_alarm.start()
 
@@ -32,11 +38,11 @@ async def on_ready():
 async def arena_alarm():
     now = datetime.now(kst)
 
-    weekday = now.weekday()  # 월=0, 화=1, 수=2, 목=3, 금=4, 토=5, 일=6
+    weekday = now.weekday()
     hour = now.hour
     minute = now.minute
 
-    # 월, 수, 금, 일
+    # 월=0, 수=2, 금=4, 일=6 / 00:00, 12:00, 19:00
     if weekday in [0, 2, 4, 6] and (hour, minute) in [(0, 0), (12, 0), (19, 0)]:
         key = (now.date(), hour, minute)
 
