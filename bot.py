@@ -35,19 +35,28 @@ async def start_web_server():
     site = web.TCPSite(runner, "0.0.0.0", PORT)
     await site.start()
 
-    print(f"웹서버 실행 중: PORT {PORT}")
+    print(f"웹서버 실행 중: PORT {PORT}", flush=True)
+
+
+@client.event
+async def setup_hook():
+    await start_web_server()
 
 
 @client.event
 async def on_ready():
-    print(f"{client.user} 로그인 완료!")
-    print("혼돈의 투기장 알림 봇 시작!")
+    print(f"{client.user} 로그인 완료!", flush=True)
+    print("혼돈의 투기장 알림 봇 시작!", flush=True)
 
     try:
         channel = await client.fetch_channel(CHANNEL_ID)
+        print(f"채널 찾기 성공: {channel}", flush=True)
+
         await channel.send("✅ 혼돈의 투기장 알림 봇이 정상적으로 실행되었습니다!")
+        print("테스트 메시지 전송 성공!", flush=True)
+
     except Exception as e:
-        print(f"채널 테스트 메시지 전송 실패: {e}")
+        print(f"채널 테스트 메시지 전송 실패: {type(e).__name__} / {e}", flush=True)
 
     if not arena_alarm.is_running():
         arena_alarm.start()
@@ -71,14 +80,10 @@ async def arena_alarm():
             channel = await client.fetch_channel(CHANNEL_ID)
             await channel.send(f"<@&{ROLE_ID}> 📢혼돈의 투기장 신청시간❗")
             sent_times.add(key)
-            print(f"알림 전송 완료: {now}")
+            print(f"알림 전송 완료: {now}", flush=True)
+
         except Exception as e:
-            print(f"알림 전송 실패: {e}")
-
-
-@client.event
-async def setup_hook():
-    await start_web_server()
+            print(f"알림 전송 실패: {type(e).__name__} / {e}", flush=True)
 
 
 client.run(TOKEN)
